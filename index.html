@@ -5,9 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Competitions on Dynamic Optimization Problems</title>
     <meta name="description" content="Competitions on dynamic optimization problems: IEEE CEC 2027, IEEE CEC 2025 and IEEE CEC 2024.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/style.css">
 </head>
 
@@ -44,8 +41,15 @@
                 <a href="CEC2027/">Read the call and the rules →</a></p>
         </div>
 
-        <h2>Editions</h2>
-        <div class="editions">
+        <div class="carousel">
+        <div class="section-head">
+            <h2>Editions</h2>
+            <div class="carousel-nav">
+                <button type="button" class="prev" aria-label="Previous editions"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <button type="button" class="next" aria-label="Next editions"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+        </div>
+        <div class="editions" tabindex="0" aria-label="Editions, scroll sideways for more">
             <a class="edition featured" href="CEC2027/">
                 <div class="top"><span class="year">IEEE CEC 2027</span><span class="badge open">Open</span></div>
                 <div class="where">25–28 July 2027 · Edinburgh, Scotland, UK</div>
@@ -79,6 +83,7 @@
                 <span class="go">Call for participation →</span>
             </a>
         </div>
+        </div>
 
         <h2>About the competitions</h2>
         <p>
@@ -99,11 +104,30 @@
         </ul>
     </main>
 
+    <section class="band" id="more">
+        <div class="inner">
+            <h2>More competitions by EvoMindLab</h2>
+            <ul class="family">
+                <li class="dop"><div class="here">
+                    <span class="t">Dynamic Optimization<span class="tag">This site</span></span>
+                    <span class="d">Evolutionary dynamic optimization on GMPB and DynPORTAL instances, run on EDOLAB. Editions at IEEE CEC 2024, 2025 and 2027.</span>
+                </div></li>
+                <li class="bbo"><a href="https://evomindlab.github.io/BBO-Competition/">
+                    <span class="t">Black-Box Optimization</span>
+                    <span class="d">Continuous single-objective black-box optimization on PORTAL instances, run in PORTAL Studio. First edition at IEEE CEC 2027.</span>
+                    <span class="go">Visit the competitions →</span>
+                </a></li>
+            </ul>
+            <p class="family-note">All series are organized with <a href="https://github.com/EvoMindLab">EvoMindLab</a>, where the platforms and the problem instances are developed.</p>
+        </div>
+    </section>
+
     <footer class="site">
         <div class="inner">
             <span>Competitions on Dynamic Optimization Problems</span>
-            <span><a href="https://github.com/EvoMindLab/DOP-Competition">Site source on GitHub</a></span>
+            <span><a href="./#more">More EvoMindLab competitions</a> · <a href="https://github.com/EvoMindLab/DOP-Competition">Site source on GitHub</a></span>
         </div>
     </footer>
+    <script src="assets/site.js"></script>
 </body>
 </html>

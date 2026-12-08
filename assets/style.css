@@ -1,17 +1,21 @@
 /* Shared style for all editions of the IEEE CEC Competition on Dynamic Optimization Problems */
 
 :root {
-    --ink: #1d2433;
-    --muted: #5b6478;
-    --line: #dfe3ea;
-    --soft: #f5f7fa;
-    --navy: #14274e;
-    --accent: #1f5fbf;
-    --accent-soft: #e8f0fc;
+    /* Apple web palette */
+    --ink: #1d1d1f;          /* primary text */
+    --muted: #6e6e73;        /* secondary text */
+    --line: #d2d2d7;         /* hairlines */
+    --soft: #e8e8ed;         /* grey surfaces */
+    --navy: #1d1d1f;         /* headings */
+    --accent: #0066cc;       /* links */
+    --accent-strong: #0071e3;/* buttons, highlights */
+    --accent-soft: #e8e8ed;
+    --green: #248a3d;
     --gold: #b98a12;
     --radius: 8px;
-    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
-    --sans: "Source Sans 3", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    /* Apple system font (SF Pro on Apple devices), with the platform UI font elsewhere */
+    --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
     --mono: "SFMono-Regular", Menlo, Consolas, monospace;
 }
 
@@ -35,7 +39,7 @@ a:hover { text-decoration: underline; }
 code, .mono {
     font-family: var(--mono);
     font-size: 0.86em;
-    background: var(--soft);
+    background: #f5f5f7;
     border: 1px solid var(--line);
     border-radius: 4px;
     padding: 0.05em 0.35em;
@@ -45,8 +49,8 @@ code, .mono {
 pre {
     font-family: var(--mono);
     font-size: 0.86rem;
-    background: #0f1b33;
-    color: #e6ecf7;
+    background: #1d1d1f;
+    color: #f5f5f7;
     border-radius: var(--radius);
     padding: 0.9rem 1.1rem;
     overflow-x: auto;
@@ -61,8 +65,9 @@ pre code { background: none; border: 0; padding: 0; color: inherit; font-size: i
     position: sticky;
     top: 0;
     z-index: 50;
-    background: #fff;
-    border-top: 3px solid var(--navy);
+    background: rgba(255, 255, 255, 0.86);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
     border-bottom: 1px solid var(--line);
 }
 .topbar .inner {
@@ -77,13 +82,13 @@ pre code { background: none; border: 0; padding: 0; color: inherit; font-size: i
 .topbar .brand {
     display: flex;
     align-items: center;
-    font-family: var(--serif);
+    font-family: var(--display);
     font-size: 1.08rem;
     font-weight: 600;
     color: var(--navy);
     white-space: nowrap;
 }
-.topbar .brand:hover { text-decoration: none; color: var(--accent); }
+.topbar .brand:hover { text-decoration: none; color: var(--muted); }
 .topbar nav { margin-left: auto; display: flex; gap: 28px; }
 .topbar nav a {
     display: flex;
@@ -101,7 +106,7 @@ pre code { background: none; border: 0; padding: 0; color: inherit; font-size: i
 /* ---------- hero ---------- */
 
 .hero {
-    background: linear-gradient(180deg, #f2f5fa 0%, #fff 100%);
+    background: var(--soft);
     border-bottom: 1px solid var(--line);
 }
 .hero .inner {
@@ -124,7 +129,7 @@ pre code { background: none; border: 0; padding: 0; color: inherit; font-size: i
     margin: 0 0 8px;
 }
 .hero h1 {
-    font-family: var(--serif);
+    font-family: var(--display);
     font-weight: 600;
     font-size: 2.15rem;
     line-height: 1.2;
@@ -146,8 +151,8 @@ pre code { background: none; border: 0; padding: 0; color: inherit; font-size: i
     background: #fff;
     color: var(--ink);
 }
-.badge.open { background: #e7f6ec; border-color: #bfe3cb; color: #17663a; }
-.badge.done { background: var(--soft); color: var(--muted); }
+.badge.open { background: #ebf6ee; border-color: #ebf6ee; color: var(--green); }
+.badge.done { background: var(--soft); border-color: var(--soft); color: var(--muted); }
 
 /* ---------- page layout with side table of contents ---------- */
 
@@ -170,7 +175,7 @@ pre code { background: none; border: 0; padding: 0; color: inherit; font-size: i
 .content { min-width: 0; }
 .content section { padding-bottom: 12px; }
 .content h2 {
-    font-family: var(--serif);
+    font-family: var(--display);
     font-weight: 600;
     font-size: 1.6rem;
     color: var(--navy);
@@ -185,10 +190,9 @@ pre code { background: none; border: 0; padding: 0; color: inherit; font-size: i
 .content li { margin: 6px 0; }
 
 .callout {
-    background: var(--accent-soft);
-    border-left: 4px solid var(--accent);
-    border-radius: 0 var(--radius) var(--radius) 0;
-    padding: 12px 16px;
+    background: var(--soft);
+    border-radius: 12px;
+    padding: 14px 18px;
     margin: 16px 0;
 }
 .callout p:last-child { margin-bottom: 0; }
@@ -202,7 +206,7 @@ th, td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: ce
 thead th { background: var(--soft); font-weight: 700; }
 tbody tr:last-child td, tbody tr:last-child th { border-bottom: 0; }
 th.row, td.row { text-align: left; font-weight: 600; }
-tr.group td { background: #fafbfc; text-align: left; font-weight: 700; color: var(--muted); }
+tr.group td { background: #f5f5f7; text-align: left; font-weight: 700; color: var(--muted); }
 td.wrap { white-space: normal; text-align: left; }
 
 .ranking td, .ranking th { text-align: left; }
@@ -222,7 +226,7 @@ figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 8px; text-align
 
 #lightbox {
     position: fixed; inset: 0; z-index: 100;
-    background: rgba(10, 16, 30, 0.88);
+    background: rgba(0, 0, 0, 0.85);
     display: none; align-items: center; justify-content: center;
     cursor: zoom-out;
 }
@@ -243,8 +247,44 @@ figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 8px; text-align
 /* ---------- landing page ---------- */
 
 .landing { max-width: 1060px; margin: 0 auto; padding: 36px 20px 64px; }
-.landing h2 { font-family: var(--serif); font-weight: 600; font-size: 1.5rem; color: var(--navy); margin: 36px 0 14px; }
-.editions { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+.landing h2 { font-family: var(--display); font-weight: 600; font-size: 1.5rem; color: var(--navy); margin: 36px 0 14px; }
+.section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 36px 0 14px; }
+.landing .section-head h2 { margin: 0; }
+.carousel-nav { display: flex; gap: 8px; }
+.carousel-nav[hidden] { display: none; }
+.carousel-nav button {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; padding: 0;
+    border: 0; border-radius: 50%;
+    background: #e8e8ed; color: #1d1d1f; cursor: pointer;
+    transition: background-color 0.15s, opacity 0.15s;
+}
+.carousel-nav button:hover:not(:disabled) { background: #dcdce1; }
+.carousel-nav button:disabled { opacity: 0.35; cursor: default; }
+.editions {
+    display: flex;
+    overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding: 0 2px;
+    padding: 4px 2px 18px; margin: 0 -2px;
+    scrollbar-width: none;
+}
+.editions::-webkit-scrollbar { display: none; }
+.editions:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 12px; }
+.editions.moving { scroll-snap-type: none; }
+.editions.dragging { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+/* Up to three cards share the full row (two on phones); the row scrolls only when there are more. */
+.editions { --per-view: 3; --gap: 20px; gap: var(--gap); }
+.editions .edition { flex: 1 0 calc((100% - (var(--per-view) - 1) * var(--gap)) / var(--per-view)); min-width: 0; scroll-snap-align: start; }
+@media (max-width: 640px) {
+    .editions { --per-view: 2; --gap: 12px; }
+    .editions .edition { padding: 14px 14px 12px; border-radius: 10px; }
+    .editions .edition .top { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .editions .edition .year { font-size: 1.12rem; line-height: 1.25; }
+    .editions .edition .where { font-size: 0.85rem; line-height: 1.4; margin: 4px 0 10px; }
+    .editions .edition dl { display: block; font-size: 0.84rem; line-height: 1.4; }
+    .editions .edition dt { margin-top: 6px; font-size: 0.78rem; }
+    .editions .edition .go { font-size: 0.88rem; }
+}
 .edition {
     display: flex; flex-direction: column;
     border: 1px solid var(--line);
@@ -254,10 +294,10 @@ figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 8px; text-align
     color: var(--ink);
     transition: box-shadow 0.15s, border-color 0.15s;
 }
-.edition:hover { text-decoration: none; border-color: #b9c6dc; box-shadow: 0 6px 22px rgba(20, 39, 78, 0.08); }
-.edition.featured { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.edition:hover { text-decoration: none; border-color: #a1a1a6; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.06); }
+.edition.featured { border-color: var(--accent-strong); box-shadow: 0 0 0 1px var(--accent-strong) inset; }
 .edition .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.edition .year { font-family: var(--serif); font-size: 1.55rem; font-weight: 600; color: var(--navy); }
+.edition .year { font-family: var(--display); font-size: 1.55rem; font-weight: 600; color: var(--navy); }
 .edition .where { color: var(--muted); margin: 2px 0 12px; }
 .edition dl { margin: 0 0 14px; display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; font-size: 0.95rem; }
 .edition dt { color: var(--muted); }
@@ -298,3 +338,35 @@ footer.site .inner { max-width: 1180px; margin: 0 auto; padding: 22px 20px; disp
 details { margin: 12px 0 18px; }
 summary { cursor: pointer; font-weight: 600; color: var(--accent); }
 details[open] summary { margin-bottom: 4px; }
+
+/* ---------- other EvoMindLab competition series ---------- */
+/* Full-width band in a soft blue tint, unlike the grey header (#e8e8ed); one solid colour per series, no gradients. */
+
+.band { background: #eef4fc; border-top: 1px solid #dbe6f5; }
+.band .inner { max-width: 1060px; margin: 0 auto; padding: 48px 20px 56px; }
+.band h2 { font-family: var(--display); font-weight: 600; font-size: 1.5rem; color: var(--navy); margin: 0 0 20px; }
+@media (max-width: 640px) { .band .inner { padding: 34px 16px 42px; } }
+
+.family { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; padding: 0; margin: 0; list-style: none; }
+.family li { margin: 0; --series-ink: #6e6e73; }
+.family li.dop { --series-ink: #0066cc; }
+.family li.bbo { --series-ink: #bf4800; }
+.family a, .family .here {
+    display: flex; flex-direction: column; height: 100%;
+    border-radius: 18px;
+    padding: 22px 24px 20px;
+    color: #1d1d1f;
+    background: #fff;
+    border: 1px solid #fff;
+    transition: border-color 0.15s;
+}
+.family a:hover { text-decoration: none; border-color: #d2d2d7; }
+.family .here { background: transparent; border-color: #c9d8ec; }
+.family .t { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.12rem; color: #1d1d1f; }
+.family .tag { font-size: 0.75rem; font-weight: 600; color: #6e6e73; background: #fff; border-radius: 999px; padding: 1px 9px; }
+.family .d { color: #6e6e73; font-size: 0.93rem; margin: 6px 0 12px; }
+.family .go { margin-top: auto; font-weight: 600; color: var(--series-ink); font-size: 0.93rem; }
+.family-note { color: var(--muted); font-size: 0.95rem; margin: 18px 0 0; }
+
+/* Large headings: slightly tighter tracking, as on apple.com */
+.hero h1, .content h2, .landing h2, .band h2, .edition .year { letter-spacing: -0.015em; }
