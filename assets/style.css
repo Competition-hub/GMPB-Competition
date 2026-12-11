@@ -153,6 +153,7 @@ pre code { background: none; border: 0; padding: 0; color: inherit; font-size: i
 }
 .badge.open { background: #ebf6ee; border-color: #ebf6ee; color: var(--green); }
 .badge.done { background: var(--soft); border-color: var(--soft); color: var(--muted); }
+.badge.pending { background: #fbf1d9; border-color: #fbf1d9; color: #8a5a00; }
 
 /* ---------- page layout with side table of contents ---------- */
 
